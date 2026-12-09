@@ -7,12 +7,18 @@ const DEFAULT_DOOR_TO_DOOR = 45;
 
 const addDays = (date, n) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + n);
 
-// Deliveries and due dates never land on a weekend: move forward to Monday.
+// Fixed-date public holidays in Mexico, as day/month.
+const FERIADOS = new Set(['1/1', '1/5', '16/9', '25/12']);
+
+const isWorkingDay = (date) =>
+  date.getDay() !== 0 && date.getDay() !== 6 && !FERIADOS.has(`${date.getDate()}/${date.getMonth() + 1}`);
+
+// Deliveries and due dates never land on a weekend or a fixed holiday:
+// move forward to the next working day.
 function toWeekday(date) {
-  const day = date.getDay();
-  if (day === 6) return addDays(date, 2);
-  if (day === 0) return addDays(date, 1);
-  return date;
+  let d = date;
+  while (!isWorkingDay(d)) d = addDays(d, 1);
+  return d;
 }
 
 export function computeStatusDates(today, doorToDoorDays) {
@@ -33,7 +39,8 @@ export function computeStatusDates(today, doorToDoorDays) {
 }
 
 export const formatShort = (d) => `${d.getDate()} ${MESES[d.getMonth()]}`;
-export const formatWeekday = (d) => `${DIAS[d.getDay()]} ${d.getDate()}`;
+// Non-breaking space, so «viernes» and «11» never end up on different lines.
+export const formatWeekday = (d) => `${DIAS[d.getDay()]}\u00a0${d.getDate()}`;
 export const formatDue = (d) =>
   `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
 

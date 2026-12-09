@@ -8,7 +8,10 @@ const LIMIT_PRODUCTO = 300;
 // Trim, collapse whitespace and line breaks, and cut by code points so an
 // emoji or accented letter is never split in half.
 function clean(value, limit) {
-  const text = String(value ?? '').replace(/\s+/g, ' ').trim();
+  // Half of an emoji (a lone surrogate, as a cut-off paste can leave) would make
+  // the link impossible to encode, so it is dropped first.
+  const whole = String(value ?? '').replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '');
+  const text = whole.replace(/\s+/g, ' ').trim();
   return Array.from(text).slice(0, limit).join('');
 }
 

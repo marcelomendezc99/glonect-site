@@ -35,4 +35,10 @@ test('url round-trips awkward input', () => {
   assert.equal(u.searchParams.get('text'), buildQuoteMessage(f));
 });
 
+test('a broken character cannot stop the link from being built', () => {
+  const f = { ...base, producto: 'Lámparas \uD83D' }; // half of an emoji, as a cut-off paste can leave
+  assert.doesNotThrow(() => buildWhatsAppUrl(f));
+  assert.match(new URL(buildWhatsAppUrl(f)).searchParams.get('text'), /Producto: Lámparas/);
+});
+
 test('missing fields do not throw', () => assert.doesNotThrow(() => buildWhatsAppUrl({})));

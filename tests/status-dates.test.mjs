@@ -23,10 +23,21 @@ test('weekend roll-forward', () => {
   assert.equal(r.vence.getDay() % 6 !== 0, true);
 });
 
-test('year boundary', () => {
-  const r = computeStatusDates(d(2026, 12, 30), 45);
-  assert.deepEqual(r.salida, d(2027, 1, 1));
-  assert.deepEqual(r.bodega, d(2027, 1, 4));
+test('year boundary skips 1 January', () => {
+  const r = computeStatusDates(d(2026, 12, 30), 45); // +2 = Friday 1 January
+  assert.deepEqual(r.salida, d(2027, 1, 4)); // Monday
+  assert.deepEqual(r.bodega, d(2027, 1, 7));
+});
+
+test('never promises a delivery on a fixed public holiday', () => {
+  const holidays = new Set(['1/1', '1/5', '16/9', '25/12']);
+  for (let i = 0; i < 800; i++) {
+    const r = computeStatusDates(new Date(2026, 11, 1 + i), 45);
+    for (const k of ['salida', 'bodega', 'vence'])
+      assert.ok(!holidays.has(`${r[k].getDate()}/${r[k].getMonth() + 1}`), `${k} on visit day ${i}`);
+  }
+  // The launch month: a visit on 23 December must not show «entrega el viernes 25».
+  assert.deepEqual(computeStatusDates(d(2026, 12, 23), 45).salida, d(2026, 12, 28));
 });
 
 test('order always holds', () => {
@@ -59,7 +70,8 @@ test('unusable door-to-door falls back to 45 days', () => {
 
 test('formats', () => {
   assert.equal(formatShort(d(2026, 11, 12)), '12 nov');
-  assert.equal(formatWeekday(d(2026, 12, 11)), 'viernes 11');
-  assert.equal(formatWeekday(d(2026, 12, 16)), 'miércoles 16');
+  // Non-breaking space: «viernes» and «11» must never end up on different lines.
+  assert.equal(formatWeekday(d(2026, 12, 11)), 'viernes\u00a011');
+  assert.equal(formatWeekday(d(2026, 12, 16)), 'miércoles\u00a016');
   assert.equal(formatDue(d(2026, 12, 8)), '08/12');
 });
