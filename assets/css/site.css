@@ -1,0 +1,587 @@
+/* GANTRA — glonect.com.mx
+   Palette and type follow the GANTRA identity manual: Poppins only,
+   orange as a signature (the WhatsApp buttons and the container), never pure black. */
+
+:root {
+  --azul: #022A94;
+  --azul-profundo: #011D6B;
+  --naranja: #ED743A;
+  --naranja-oscuro: #D4622E;
+  --crema: #FEFAF9;
+  --tinta: #1A1A2E;
+  --blanco: #fff;
+
+  --regla: rgba(2, 42, 148, .22);
+  --regla-suave: rgba(26, 26, 46, .12);
+  --tinta-suave: rgba(26, 26, 46, .74);
+
+  --pad: clamp(20px, 4.5vw, 56px);
+  --section: clamp(56px, 8vw, 112px);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--crema);
+  color: var(--tinta);
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-weight: 300;
+  font-size: 1rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+strong { font-weight: 500; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+[hidden] { display: none !important; }
+
+.skip {
+  position: absolute;
+  left: var(--pad);
+  top: -100px;
+  z-index: 10;
+  padding: 12px 18px;
+  background: var(--azul);
+  color: var(--blanco);
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 4px;
+}
+.skip:focus { top: 12px; outline-color: var(--naranja); }
+
+/* ---------- shared pieces ---------- */
+
+.wrap {
+  width: 100%;
+  max-width: calc(1180px + 2 * var(--pad));
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+.label {
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--azul);
+}
+
+.num {
+  font-feature-settings: 'tnum';
+  font-variant-numeric: tabular-nums;
+}
+
+/* White on Naranja (#ED743A) is 2.9:1, below the 3:1 that large text needs,
+   so the button uses Naranja oscuro with a large bold label (3.8:1). */
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 14px 26px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--naranja-oscuro);
+  color: var(--blanco);
+  font: inherit;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: filter .15s var(--ease), transform .15s var(--ease);
+}
+.btn-whatsapp:hover { filter: brightness(.93); }
+.btn-whatsapp:active { transform: translateY(1px) scale(.99); }
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--azul);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: text-underline-offset .15s var(--ease);
+}
+.link:hover { text-underline-offset: 4px; text-decoration-thickness: 2px; }
+
+/* ---------- header ---------- */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: clamp(14px, 2.2vw, 26px);
+}
+
+/* The logo file carries its own clear space (24 of 141 units on each side);
+   the negative margin lines the pórtico up with the page's left edge. */
+.logo { display: block; margin-left: -9px; border-radius: 4px; }
+.logo img { width: auto; height: clamp(46px, 5vw, 56px); }
+
+.site-header ul { display: flex; gap: clamp(18px, 2.8vw, 34px); }
+.site-header nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--azul);
+  font-size: .875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.site-header nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+
+/* ---------- 1. opening ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+  gap: clamp(32px, 4.5vw, 56px);
+  align-items: start;
+  padding-block: clamp(24px, 3.5vw, 44px) clamp(40px, 5vw, 60px);
+}
+
+.hero h1 {
+  margin: clamp(14px, 1.6vw, 20px) 0 clamp(16px, 1.8vw, 22px);
+  color: var(--azul);
+  font-size: clamp(2.375rem, 5.1vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -.02em;
+}
+
+.lead {
+  max-width: 29em;
+  font-size: clamp(1.0625rem, 1.5vw, 1.125rem);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  margin-top: clamp(24px, 2.6vw, 32px);
+}
+
+/* The status card: a document, not a widget. */
+.status {
+  background: var(--blanco);
+  border-top: 5px solid var(--azul);
+  box-shadow: 0 0 0 1px rgba(2, 42, 148, .1);
+  padding: clamp(18px, 2.2vw, 26px) clamp(18px, 2.4vw, 28px) clamp(8px, 1.2vw, 14px);
+}
+
+.status-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(18px, 1.8vw, 22px);
+}
+
+.stages {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  color: var(--tinta-suave);
+  font-size: .75rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.stages li { text-align: center; }
+.stages li:first-child { text-align: left; }
+.stages li:last-child { text-align: right; }
+.stages .is-current { color: var(--azul); }
+.stage-name { display: block; }
+.stage-name::first-letter { text-transform: uppercase; }
+.stage-date { display: block; font-weight: 400; }
+
+/* Space for the dates is kept before the script fills them in, so the card
+   does not jump. Without scripts it stays an ordinary gap above the line. */
+.stage-date[hidden] { display: block !important; visibility: hidden; min-height: 1.35em; }
+.status-row [data-needs-dates][hidden] { display: inline !important; visibility: hidden; }
+
+.track {
+  position: relative;
+  height: 34px;
+  margin: 4px 0 14px;
+}
+.track-line, .track-done {
+  position: absolute;
+  left: 0;
+  top: 22px;
+  height: 2px;
+}
+.track-line { right: 0; background: rgba(2, 42, 148, .18); }
+.track-done { width: 70%; background: var(--azul); transform-origin: left center; }
+.dot {
+  position: absolute;
+  top: 18px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--azul);
+  transform: translateX(-50%);
+}
+.dot-first { transform: none; }
+.dot-open {
+  background: var(--blanco);
+  box-shadow: inset 0 0 0 2px rgba(2, 42, 148, .35);
+  transform: translateX(-100%);
+}
+.rail { position: absolute; inset: 0; }
+.container {
+  position: absolute;
+  left: 70%;
+  top: 10px;
+  width: 30px;
+  height: 17px;
+  border-radius: 2px;
+  background: var(--naranja);
+  transform: translateX(-50%);
+}
+
+.status-row {
+  display: grid;
+  grid-template-columns: 7.25rem minmax(0, 1fr);
+  gap: 12px;
+  padding-block: 13px;
+  border-top: 1px solid var(--regla-suave);
+  font-size: .9375rem;
+}
+.status-row dt {
+  padding-top: 3px;
+  color: var(--azul);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+/* Both wordings share one cell, so swapping them does not change its height. */
+.swap { display: grid; }
+.swap > * { grid-area: 1 / 1; }
+
+/* The one moment of motion: the container arrives at today's stage. */
+@media (prefers-reduced-motion: no-preference) {
+  .rail { animation: llegar .9s var(--ease) .25s both; }
+  .track-done { animation: avanzar .9s var(--ease) .25s both; }
+  @keyframes llegar { from { transform: translateX(-70%); } to { transform: none; } }
+  @keyframes avanzar { from { transform: scaleX(0); } to { transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition-duration: .01ms !important; }
+}
+
+/* ---------- 2. figures ---------- */
+
+.figures ul {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  border-block: 1px solid var(--regla);
+  padding-block: clamp(22px, 2.4vw, 30px);
+}
+/* A figures section with nothing in it disappears instead of leaving an empty band. */
+.figures:not(:has(li)) { display: none; }
+.figures li + li {
+  border-left: 1px solid var(--regla);
+  padding-left: clamp(16px, 2.4vw, 28px);
+}
+.figures strong {
+  display: block;
+  color: var(--azul);
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+.figures span { display: block; margin-top: 6px; font-size: .875rem; }
+
+/* ---------- sections 3 to 8: shared ---------- */
+
+.section {
+  border-top: 1px solid var(--regla);
+  padding-block: var(--section);
+}
+.figures + .wrap > .section { border-top: 0; }
+
+h2 {
+  color: var(--azul);
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.015em;
+}
+h2.label {
+  font-size: .75rem;
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: .16em;
+}
+h3 {
+  color: var(--azul);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ---------- 3. lo que siempre sabes ---------- */
+
+.know-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: clamp(28px, 4vw, 52px);
+}
+.know-cols li { padding-right: clamp(16px, 2.4vw, 32px); }
+.know-cols li + li {
+  border-left: 1px solid var(--regla);
+  padding-left: clamp(16px, 2.4vw, 32px);
+}
+.know-cols h3 { margin: 14px 0 8px; font-size: clamp(1.25rem, 2vw, 1.5rem); }
+.know-cols p { max-width: 24em; }
+
+/* ---------- 4. cómo trabajamos ---------- */
+
+.process {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(28px, 4.5vw, 56px);
+  align-items: start;
+}
+.process-intro .lead { margin-top: 16px; max-width: 18em; }
+
+.steps li {
+  display: grid;
+  grid-template-columns: 2rem 8.5rem minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  padding-block: 20px;
+  border-top: 1px solid var(--regla-suave);
+}
+.steps li:first-child { border-top: 0; padding-top: 6px; }
+.steps li:last-child { padding-bottom: 0; }
+.step-text p + p { margin-top: 4px; }
+.you { color: var(--tinta-suave); }
+.you b { color: var(--azul); font-weight: 500; }
+
+/* ---------- 5. cobertura ---------- */
+
+.coverage {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  padding-bottom: clamp(24px, 4vw, 48px);
+}
+.coverage-photo {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+  background: var(--azul-profundo);
+}
+/* Text never sits on the photograph itself: it sits on a solid plate. */
+.plate {
+  grid-column: 1 / span 6;
+  grid-row: 1;
+  align-self: end;
+  z-index: 1;
+  margin-bottom: calc(-1 * clamp(24px, 4vw, 48px));
+  padding: clamp(24px, 3.4vw, 44px);
+  background: var(--azul);
+  color: var(--blanco);
+}
+.plate .label { color: var(--blanco); }
+.plate h2 { margin: 12px 0 0; color: var(--blanco); }
+.plate-facts { margin-top: clamp(20px, 2.6vw, 32px); }
+.plate-facts li {
+  padding-block: 12px;
+  border-top: 1px solid rgba(255, 255, 255, .28);
+}
+.plate-facts li:last-child { padding-bottom: 0; }
+.plate-facts strong, .plate-facts span { display: block; }
+
+/* ---------- 6. lo que no prometemos ---------- */
+
+.coverage + .wrap > .section { border-top: 0; }
+.promise-list { margin-top: clamp(16px, 2vw, 24px); }
+/* What we do not say on the left, what we say instead on the right. */
+.promise-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 6px clamp(20px, 4.5vw, 56px);
+  align-items: baseline;
+  padding-block: clamp(18px, 2.4vw, 28px);
+  border-top: 1px solid var(--regla);
+  font-size: clamp(1.125rem, 1.9vw, 1.375rem);
+  line-height: 1.35;
+}
+.promise-list strong {
+  color: var(--azul);
+  font-size: clamp(1.25rem, 2.3vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+/* ---------- 7. cotizar ---------- */
+
+.quote {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 4.5vw, 56px);
+  align-items: start;
+}
+.quote-intro h2 { margin: 12px 0 clamp(24px, 2.6vw, 32px); }
+
+.contact { margin-top: clamp(28px, 3vw, 40px); }
+.contact > div {
+  padding-block: 12px;
+  border-top: 1px solid var(--regla-suave);
+}
+.contact dd { font-size: 1.125rem; font-weight: 400; }
+.contact a, .footer-contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--azul);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.contact a:hover, .footer-contact a:hover { text-decoration-thickness: 2px; }
+
+/* Same sheet of paper as the status card. */
+.quote-form {
+  display: grid;
+  gap: 16px;
+  background: var(--blanco);
+  border-top: 5px solid var(--azul);
+  box-shadow: 0 0 0 1px rgba(2, 42, 148, .1);
+  padding: clamp(20px, 2.6vw, 32px);
+}
+.field { display: grid; gap: 6px; }
+.field label { font-size: .875rem; font-weight: 500; }
+.optional { color: var(--tinta-suave); font-weight: 300; }
+.field input, .field select {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid rgba(26, 26, 46, .55);
+  border-radius: 4px;
+  background: var(--blanco);
+  color: var(--tinta);
+  font: inherit;
+  font-weight: 400;
+  transition: border-color .15s var(--ease);
+}
+.field input::placeholder { color: var(--tinta-suave); font-weight: 300; }
+.field input:hover, .field select:hover { border-color: var(--azul); }
+.field input:focus-visible, .field select:focus-visible {
+  border-color: var(--azul);
+  outline-offset: 1px;
+}
+
+/* The page's orange belongs to the WhatsApp buttons; the form's own button is blue. */
+.btn-form {
+  min-height: 52px;
+  margin-top: 4px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--azul);
+  color: var(--blanco);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color .15s var(--ease), transform .15s var(--ease);
+}
+.btn-form:hover { background: var(--azul-profundo); }
+.btn-form:active { transform: translateY(1px) scale(.99); }
+.form-note { color: var(--tinta-suave); font-size: .875rem; }
+
+/* ---------- 8. pie ---------- */
+
+.site-footer {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 16px clamp(24px, 4vw, 56px);
+  align-items: center;
+  border-top: 1px solid var(--regla);
+  padding-block: clamp(24px, 3vw, 36px) clamp(28px, 3.4vw, 44px);
+  font-size: .9375rem;
+}
+.footer-contact { display: flex; flex-wrap: wrap; gap: 0 clamp(18px, 2.6vw, 32px); align-items: center; }
+.footer-legal { color: var(--tinta-suave); font-size: .875rem; }
+
+/* ---------- narrow screens ---------- */
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .process { grid-template-columns: minmax(0, 1fr); }
+  .quote { grid-template-columns: minmax(0, 1fr); }
+  .site-footer { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .process-intro .lead { max-width: 29em; }
+  .plate { grid-column: 1 / span 9; }
+}
+
+@media (max-width: 720px) {
+  .know-cols { grid-template-columns: minmax(0, 1fr); }
+  .know-cols li { padding: 20px 0; }
+  .know-cols li + li {
+    border-left: 0;
+    border-top: 1px solid var(--regla);
+    padding-left: 0;
+  }
+  .know-cols li:last-child { padding-bottom: 0; }
+  .know-cols h3 { margin-top: 8px; }
+  .promise-list li { grid-template-columns: minmax(0, 1fr); }
+  .coverage-photo { aspect-ratio: 4 / 3; }
+  .plate {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin: -40px 0 0 var(--pad);
+  }
+  .coverage { padding-inline: 0; padding-bottom: 0; }
+  .coverage-photo { grid-column: 1 / -1; }
+}
+
+@media (max-width: 560px) {
+  .nav-extra { display: none; }
+  .btn-whatsapp { width: 100%; }
+  .stages { font-size: .6875rem; }
+  .stage-wide { display: none; }
+  .status-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .steps li { grid-template-columns: 1.5rem minmax(0, 1fr); gap: 4px 10px; }
+  .step-text { grid-column: 2; }
+  .figures ul { grid-auto-flow: row; }
+  .figures li + li {
+    border-left: 0;
+    border-top: 1px solid var(--regla);
+    margin-top: 16px;
+    padding: 16px 0 0;
+  }
+}
