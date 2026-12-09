@@ -457,11 +457,104 @@ h3 {
   text-wrap: balance;
 }
 
+/* ---------- 7. cotizar ---------- */
+
+.quote {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 4.5vw, 56px);
+  align-items: start;
+}
+.quote-intro h2 { margin: 12px 0 clamp(24px, 2.6vw, 32px); }
+
+.contact { margin-top: clamp(28px, 3vw, 40px); }
+.contact > div {
+  padding-block: 12px;
+  border-top: 1px solid var(--regla-suave);
+}
+.contact dd { font-size: 1.125rem; font-weight: 400; }
+.contact a, .footer-contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--azul);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.contact a:hover, .footer-contact a:hover { text-decoration-thickness: 2px; }
+
+/* Same sheet of paper as the status card. */
+.quote-form {
+  display: grid;
+  gap: 16px;
+  background: var(--blanco);
+  border-top: 5px solid var(--azul);
+  box-shadow: 0 0 0 1px rgba(2, 42, 148, .1);
+  padding: clamp(20px, 2.6vw, 32px);
+}
+.field { display: grid; gap: 6px; }
+.field label { font-size: .875rem; font-weight: 500; }
+.optional { color: var(--tinta-suave); font-weight: 300; }
+.field input, .field select {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid rgba(26, 26, 46, .55);
+  border-radius: 4px;
+  background: var(--blanco);
+  color: var(--tinta);
+  font: inherit;
+  font-weight: 400;
+  transition: border-color .15s var(--ease);
+}
+.field input::placeholder { color: var(--tinta-suave); font-weight: 300; }
+.field input:hover, .field select:hover { border-color: var(--azul); }
+.field input:focus-visible, .field select:focus-visible {
+  border-color: var(--azul);
+  outline-offset: 1px;
+}
+
+/* The page's orange belongs to the WhatsApp buttons; the form's own button is blue. */
+.btn-form {
+  min-height: 52px;
+  margin-top: 4px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--azul);
+  color: var(--blanco);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color .15s var(--ease), transform .15s var(--ease);
+}
+.btn-form:hover { background: var(--azul-profundo); }
+.btn-form:active { transform: translateY(1px) scale(.99); }
+.form-note { color: var(--tinta-suave); font-size: .875rem; }
+
+/* ---------- 8. pie ---------- */
+
+.site-footer {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 16px clamp(24px, 4vw, 56px);
+  align-items: center;
+  border-top: 1px solid var(--regla);
+  padding-block: clamp(24px, 3vw, 36px) clamp(28px, 3.4vw, 44px);
+  font-size: .9375rem;
+}
+.footer-contact { display: flex; flex-wrap: wrap; gap: 0 clamp(18px, 2.6vw, 32px); align-items: center; }
+.footer-legal { color: var(--tinta-suave); font-size: .875rem; }
+
 /* ---------- narrow screens ---------- */
 
 @media (max-width: 900px) {
   .hero { grid-template-columns: minmax(0, 1fr); }
   .process { grid-template-columns: minmax(0, 1fr); }
+  .quote { grid-template-columns: minmax(0, 1fr); }
+  .site-footer { grid-template-columns: minmax(0, 1fr); justify-items: start; }
   .process-intro .lead { max-width: 29em; }
   .plate { grid-column: 1 / span 9; }
 }

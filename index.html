@@ -6,6 +6,19 @@
   <title>GANTRA — Importación China → México, con fecha</title>
   <meta name="description" content="Importamos tu carga de China a cualquier punto de México. Sabes dónde va, qué falta y cuánto debes.">
   <meta name="theme-color" content="#022A94">
+  <link rel="canonical" href="https://glonect.com.mx/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="GANTRA">
+  <meta property="og:title" content="GANTRA — Importación China → México, con fecha">
+  <meta property="og:description" content="Importamos tu carga de China a cualquier punto de México. Sabes dónde va, qué falta y cuánto debes.">
+  <meta property="og:url" content="https://glonect.com.mx/">
+  <meta property="og:image" content="https://glonect.com.mx/assets/img/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GANTRA">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="icon" href="assets/img/gantra-favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/gantra-favicon.png" sizes="64x64" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -190,8 +203,67 @@
       </div>
     </section>
 
+    <section class="wrap" id="cotizar" aria-labelledby="cotizar-titulo">
+      <div class="section quote">
+        <div class="quote-intro">
+          <p class="label">Cotizar</p>
+          <h2 id="cotizar-titulo">Escríbenos y te respondemos con una cotización.</h2>
+          <a class="btn-whatsapp" href="https://wa.me/523111746404?text=Hola%2C%20quiero%20cotizar%20una%20importaci%C3%B3n." target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+          <dl class="contact">
+            <div><dt class="label">Teléfono y WhatsApp</dt><dd class="num"><a href="tel:+523111746404">31-1174-6404</a></dd></div>
+            <div><dt class="label">Correo</dt><dd><a href="mailto:mc@glonect.com.mx">mc@glonect.com.mx</a></dd></div>
+          </dl>
+        </div>
+
+        <form class="quote-form" id="form-cotizar" action="https://wa.me/523111746404" method="get" target="_blank">
+          <input type="hidden" name="text" value="Hola, quiero cotizar una importación.">
+          <p class="label">O déjanos los datos</p>
+          <div class="field">
+            <label for="f-nombre">Nombre</label>
+            <input id="f-nombre" name="nombre" type="text" autocomplete="name" maxlength="120" required>
+          </div>
+          <div class="field">
+            <label for="f-origen">Origen en China</label>
+            <input id="f-origen" name="origen" type="text" maxlength="120" placeholder="Ciudad o puerto" required>
+          </div>
+          <div class="field">
+            <label for="f-tipo">Tipo de carga</label>
+            <select id="f-tipo" name="tipo">
+              <option>Contenedor completo</option>
+              <option>Consolidado</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-destino">Destino en México</label>
+            <input id="f-destino" name="destino" type="text" maxlength="120" placeholder="Ciudad y estado" required>
+          </div>
+          <div class="field">
+            <label for="f-producto">Qué importas <span class="optional">(opcional)</span></label>
+            <input id="f-producto" name="producto" type="text" maxlength="300">
+          </div>
+          <button class="btn-form" type="submit">Enviar por WhatsApp</button>
+          <p class="form-note">Al enviar se abre WhatsApp con tu mensaje ya escrito. Aquí no se guarda nada.</p>
+        </form>
+      </div>
+    </section>
+
   </main>
 
+  <footer class="wrap">
+    <div class="site-footer">
+      <a class="logo" href="#contenido" aria-label="GANTRA, volver arriba">
+        <img src="assets/img/gantra-horizontal-color.svg" alt="GANTRA" width="624" height="141" loading="lazy">
+      </a>
+      <ul class="footer-contact">
+        <li class="num"><a href="tel:+523111746404">31-1174-6404</a></li>
+        <li><a href="mailto:mc@glonect.com.mx">mc@glonect.com.mx</a></li>
+        <li>Guadalajara, Jalisco</li>
+      </ul>
+      <p class="footer-legal num">© 2026 GANTRA</p>
+    </div>
+  </footer>
+
   <script type="module" src="assets/js/status-dates.js"></script>
+  <script type="module" src="assets/js/quote-message.js"></script>
 </body>
 </html>
