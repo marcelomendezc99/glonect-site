@@ -13,7 +13,7 @@ const FERIADOS = new Set(['1/1', '1/5', '16/9', '25/12']);
 const isWorkingDay = (date) =>
   date.getDay() !== 0 && date.getDay() !== 6 && !FERIADOS.has(`${date.getDate()}/${date.getMonth() + 1}`);
 
-// Deliveries and due dates never land on a weekend or a fixed holiday:
+// Departures and deliveries never land on a weekend or a fixed holiday:
 // move forward to the next working day.
 function toWeekday(date) {
   let d = date;
@@ -28,21 +28,18 @@ export function computeStatusDates(today, doorToDoorDays) {
   const aduana = addDays(hoy, -1);
   const salida = toWeekday(addDays(hoy, 2));
   const bodega = toWeekday(addDays(salida, 3));
-  const vence = toWeekday(addDays(bodega, 7));
   const fabrica = addDays(bodega, -days);
   const arribo = addDays(aduana, -3);
   const zarpeIdeal = addDays(fabrica, 7);
   const zarpeLatest = addDays(arribo, -1);
   const zarpe = zarpeIdeal < zarpeLatest ? zarpeIdeal : zarpeLatest;
 
-  return { fabrica, zarpe, arribo, aduana, salida, bodega, vence };
+  return { fabrica, zarpe, arribo, aduana, salida, bodega };
 }
 
 export const formatShort = (d) => `${d.getDate()} ${MESES[d.getMonth()]}`;
 // Non-breaking space, so «viernes» and «11» never end up on different lines.
 export const formatWeekday = (d) => `${DIAS[d.getDay()]}\u00a0${d.getDate()}`;
-export const formatDue = (d) =>
-  `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
 
 // The text for every `data-date` hook in the card.
 export function statusValues(today, doorToDoorDays) {
@@ -56,7 +53,6 @@ export function statusValues(today, doorToDoorDays) {
     bodega: formatShort(dates.bodega),
     'salida-dia': formatWeekday(dates.salida),
     'bodega-dia': formatWeekday(dates.bodega),
-    vence: formatDue(dates.vence),
   };
 }
 

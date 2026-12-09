@@ -1,7 +1,7 @@
 // Date logic for the sample status card. Run: node --test tests/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { computeStatusDates, statusValues, formatShort, formatWeekday, formatDue } from '../assets/js/status-dates.js';
+import { computeStatusDates, statusValues, formatShort, formatWeekday } from '../assets/js/status-dates.js';
 
 const d = (y, m, day) => new Date(y, m - 1, day);
 
@@ -10,7 +10,6 @@ test('midweek', () => {
   assert.deepEqual(r.aduana, d(2026, 12, 8));
   assert.deepEqual(r.salida, d(2026, 12, 11)); // Friday
   assert.deepEqual(r.bodega, d(2026, 12, 14)); // Monday
-  assert.deepEqual(r.vence, d(2026, 12, 21));
   assert.deepEqual(r.fabrica, d(2026, 10, 30));
   assert.deepEqual(r.zarpe, d(2026, 11, 6));
   assert.deepEqual(r.arribo, d(2026, 12, 5));
@@ -20,7 +19,6 @@ test('weekend roll-forward', () => {
   const r = computeStatusDates(d(2026, 12, 10), 45); // Thursday: +2 = Saturday
   assert.deepEqual(r.salida, d(2026, 12, 14)); // Monday
   assert.deepEqual(r.bodega, d(2026, 12, 17));
-  assert.equal(r.vence.getDay() % 6 !== 0, true);
 });
 
 test('year boundary skips 1 January', () => {
@@ -33,7 +31,7 @@ test('never promises a delivery on a fixed public holiday', () => {
   const holidays = new Set(['1/1', '1/5', '16/9', '25/12']);
   for (let i = 0; i < 800; i++) {
     const r = computeStatusDates(new Date(2026, 11, 1 + i), 45);
-    for (const k of ['salida', 'bodega', 'vence'])
+    for (const k of ['salida', 'bodega'])
       assert.ok(!holidays.has(`${r[k].getDate()}/${r[k].getMonth() + 1}`), `${k} on visit day ${i}`);
   }
   // The launch month: a visit on 23 December must not show «entrega el viernes 25».
@@ -45,8 +43,8 @@ test('order always holds', () => {
     const r = computeStatusDates(new Date(2026, 0, 1 + i), 45);
     assert.ok(
       r.fabrica < r.zarpe && r.zarpe < r.arribo && r.arribo < r.aduana &&
-      r.aduana < r.salida && r.salida < r.bodega && r.bodega < r.vence, `day ${i}`);
-    for (const k of ['salida', 'bodega', 'vence']) assert.ok(r[k].getDay() !== 0 && r[k].getDay() !== 6, `${k} day ${i}`);
+      r.aduana < r.salida && r.salida < r.bodega, `day ${i}`);
+    for (const k of ['salida', 'bodega']) assert.ok(r[k].getDay() !== 0 && r[k].getDay() !== 6, `${k} day ${i}`);
   }
 });
 
@@ -68,12 +66,16 @@ test('unusable door-to-door falls back to 45 days', () => {
     assert.deepEqual(computeStatusDates(d(2026, 12, 9), bad), computeStatusDates(d(2026, 12, 9), 45), String(bad));
 });
 
+test('the card shows no payment due date', () => {
+  assert.equal('vence' in computeStatusDates(d(2026, 12, 9), 45), false);
+  assert.equal('vence' in statusValues(d(2026, 12, 9), 45), false);
+});
+
 test('formats', () => {
   assert.equal(formatShort(d(2026, 11, 12)), '12 nov');
   // Non-breaking space: «viernes» and «11» must never end up on different lines.
   assert.equal(formatWeekday(d(2026, 12, 11)), 'viernes\u00a011');
   assert.equal(formatWeekday(d(2026, 12, 16)), 'miércoles\u00a016');
-  assert.equal(formatDue(d(2026, 12, 8)), '08/12');
 });
 
 test('the card gets one text per date hook', () => {
@@ -86,6 +88,5 @@ test('the card gets one text per date hook', () => {
     bodega: '14 dic',
     'salida-dia': 'viernes\u00a011',
     'bodega-dia': 'lunes\u00a014',
-    vence: '21/12',
   });
 });

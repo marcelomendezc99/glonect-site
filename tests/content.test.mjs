@@ -35,6 +35,15 @@ test('no emoji', () =>
 
 test('no placeholders', () => assert.doesNotMatch(html, /\[0|\[Cliente\]|0,000/));
 
+test('no prices anywhere on the page', () =>
+  assert.doesNotMatch(html, /USD|MXN|\$\s?\d|\d[\d,.]*\s?(dólares|pesos)/i));
+
+test('the sample card says the client owes nothing after customs', () => {
+  assert.match(html, /<dt>Qué falta<\/dt>\s*<dd>De tu lado: nada hasta agendar tu entrega\.<\/dd>/);
+  assert.match(html, /<dt>Saldo<\/dt>\s*<dd>Al corriente\. Sin pagos pendientes\.<\/dd>/);
+  assert.doesNotMatch(html, /data-date="vence"/);
+});
+
 test('no old logo folders', () => assert.doesNotMatch(html, /2\. png|3\. jpg/));
 
 test('language', () => assert.match(html, /<html[^>]*lang="es-MX"/));
