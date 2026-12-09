@@ -1,7 +1,7 @@
 // Date logic for the sample status card. Run: node --test tests/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { computeStatusDates, formatShort, formatWeekday, formatDue } from '../assets/js/status-dates.js';
+import { computeStatusDates, statusValues, formatShort, formatWeekday, formatDue } from '../assets/js/status-dates.js';
 
 const d = (y, m, day) => new Date(y, m - 1, day);
 
@@ -74,4 +74,18 @@ test('formats', () => {
   assert.equal(formatWeekday(d(2026, 12, 11)), 'viernes\u00a011');
   assert.equal(formatWeekday(d(2026, 12, 16)), 'miércoles\u00a016');
   assert.equal(formatDue(d(2026, 12, 8)), '08/12');
+});
+
+test('the card gets one text per date hook', () => {
+  assert.deepEqual(statusValues(d(2026, 12, 9), 45), {
+    hoy: '9 dic 2026',
+    fabrica: '30 oct',
+    zarpe: '6 nov',
+    arribo: '5 dic',
+    aduana: '8 dic',
+    bodega: '14 dic',
+    'salida-dia': 'viernes\u00a011',
+    'bodega-dia': 'lunes\u00a014',
+    vence: '21/12',
+  });
 });

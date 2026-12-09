@@ -44,9 +44,11 @@ export const formatWeekday = (d) => `${DIAS[d.getDay()]}\u00a0${d.getDate()}`;
 export const formatDue = (d) =>
   `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
 
-export function fillStatusCard(root, today = new Date()) {
-  const dates = computeStatusDates(today, Number(root.dataset.doorToDoor));
-  const values = {
+// The text for every `data-date` hook in the card.
+export function statusValues(today, doorToDoorDays) {
+  const dates = computeStatusDates(today, doorToDoorDays);
+  return {
+    hoy: `${formatShort(today)} ${today.getFullYear()}`,
     fabrica: formatShort(dates.fabrica),
     zarpe: formatShort(dates.zarpe),
     arribo: formatShort(dates.arribo),
@@ -55,8 +57,11 @@ export function fillStatusCard(root, today = new Date()) {
     'salida-dia': formatWeekday(dates.salida),
     'bodega-dia': formatWeekday(dates.bodega),
     vence: formatDue(dates.vence),
-    hoy: `${formatShort(today)} ${today.getFullYear()}`,
   };
+}
+
+export function fillStatusCard(root, today = new Date()) {
+  const values = statusValues(today, Number(root.dataset.doorToDoor));
   for (const el of root.querySelectorAll('[data-date]')) {
     const value = values[el.dataset.date];
     if (value) el.textContent = value;

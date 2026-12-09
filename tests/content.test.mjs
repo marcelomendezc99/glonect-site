@@ -1,7 +1,7 @@
 // Guards the page's content rules. Run: node --test tests/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -61,4 +61,36 @@ test('only palette colours in css', () => {
   const css = read('assets/css/site.css');
   const ok = new Set(['#022a94', '#011d6b', '#ed743a', '#d4622e', '#fefaf9', '#1a1a2e', '#fff', '#ffffff']);
   for (const hex of css.match(/#[0-9a-f]{3,8}\b/gi) || []) assert.ok(ok.has(hex.toLowerCase()), hex);
+});
+
+test('both logo links go to the very top of the page', () =>
+  assert.equal((html.match(/class="logo" href="#"/g) || []).length, 2));
+
+test('required text fields reject spaces-only answers', () => {
+  for (const name of ['nombre', 'origen', 'destino'])
+    assert.match(html, new RegExp(`<input[^>]*name="${name}"[^>]*pattern=".*\\\\S.*"[^>]*required`), name);
+});
+
+test('visitors without scripts are told the form will not carry their answers', () => {
+  assert.match(html, /<noscript>\s*<p class="form-note">[^<]*sin tus respuestas/);
+  assert.match(html, /<p class="form-note js-only">/);
+  assert.match(html, /<noscript><style>\.js-only\s*\{\s*display:\s*none/);
+});
+
+test('the current stage is announced once', () => assert.doesNotMatch(html, /etapa actual/));
+
+test('the door-to-door figure and the sample card agree', () => {
+  const card = html.match(/data-door-to-door="(\d+)"/)[1];
+  const figure = html.match(/<strong class="num">(\d+) días<\/strong>/)[1];
+  assert.equal(card, figure);
+});
+
+test('every image file is used by the page', () => {
+  for (const file of readdirSync(root + 'assets/img')) assert.ok(html.includes(file), file);
+});
+
+test('every class in the stylesheet exists in the page', () => {
+  const css = read('assets/css/site.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  const classes = new Set([...css.matchAll(/\.([a-z][a-z0-9-]*)/g)].map((m) => m[1]));
+  for (const name of classes) assert.match(html, new RegExp(`class="[^"]*\\b${name}\\b`), name);
 });

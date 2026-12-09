@@ -25,12 +25,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/site.css">
+  <noscript><style>.js-only { display: none; }</style></noscript>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
 
   <header class="site-header wrap">
-    <a class="logo" href="#contenido" aria-label="GANTRA, inicio">
+    <a class="logo" href="#" aria-label="GANTRA, inicio">
       <img src="assets/img/gantra-horizontal-color.svg" alt="GANTRA" width="624" height="141">
     </a>
     <nav aria-label="Secciones">
@@ -65,7 +66,7 @@
           <li><span class="stage-name">Fábrica</span><span class="stage-date num" data-date="fabrica" data-needs-dates hidden></span></li>
           <li><span class="stage-name">Zarpe</span><span class="stage-date num" data-date="zarpe" data-needs-dates hidden></span></li>
           <li><span class="stage-name">Arribo</span><span class="stage-date num" data-date="arribo" data-needs-dates hidden></span></li>
-          <li class="is-current" aria-current="step"><span class="stage-name">Aduana</span><span class="stage-date num" data-date="aduana" data-needs-dates hidden></span><span class="sr-only"> (etapa actual)</span></li>
+          <li class="is-current" aria-current="step"><span class="stage-name">Aduana</span><span class="stage-date num" data-date="aduana" data-needs-dates hidden></span></li>
           <li><span class="stage-name"><span class="stage-wide">Tu </span>bodega</span><span class="stage-date num" data-date="bodega" data-needs-dates hidden></span></li>
         </ol>
         <div class="track" aria-hidden="true">
@@ -220,11 +221,11 @@
           <p class="label">O déjanos los datos</p>
           <div class="field">
             <label for="f-nombre">Nombre</label>
-            <input id="f-nombre" name="nombre" type="text" autocomplete="name" maxlength="120" required>
+            <input id="f-nombre" name="nombre" type="text" autocomplete="name" maxlength="120" pattern=".*\S.*" title="Escribe al menos una letra" required>
           </div>
           <div class="field">
             <label for="f-origen">Origen en China</label>
-            <input id="f-origen" name="origen" type="text" maxlength="120" placeholder="Ciudad o puerto" required>
+            <input id="f-origen" name="origen" type="text" maxlength="120" placeholder="Ciudad o puerto" pattern=".*\S.*" title="Escribe al menos una letra" required>
           </div>
           <div class="field">
             <label for="f-tipo">Tipo de carga</label>
@@ -235,14 +236,17 @@
           </div>
           <div class="field">
             <label for="f-destino">Destino en México</label>
-            <input id="f-destino" name="destino" type="text" maxlength="120" placeholder="Ciudad y estado" required>
+            <input id="f-destino" name="destino" type="text" maxlength="120" placeholder="Ciudad y estado" pattern=".*\S.*" title="Escribe al menos una letra" required>
           </div>
           <div class="field">
             <label for="f-producto">Qué importas <span class="optional">(opcional)</span></label>
             <input id="f-producto" name="producto" type="text" maxlength="300">
           </div>
           <button class="btn-form" type="submit">Enviar por WhatsApp</button>
-          <p class="form-note">Al enviar se abre WhatsApp con tu mensaje ya escrito. Aquí no se guarda nada.</p>
+          <p class="form-note js-only">Al enviar se abre WhatsApp con tu mensaje ya escrito. Aquí no se guarda nada.</p>
+          <noscript>
+            <p class="form-note">Tu navegador tiene los scripts apagados: WhatsApp se abre sin tus respuestas, escríbelas en el chat. Aquí no se guarda nada.</p>
+          </noscript>
         </form>
       </div>
     </section>
@@ -251,7 +255,7 @@
 
   <footer class="wrap">
     <div class="site-footer">
-      <a class="logo" href="#contenido" aria-label="GANTRA, volver arriba">
+      <a class="logo" href="#" aria-label="GANTRA, volver arriba">
         <img src="assets/img/gantra-horizontal-color.svg" alt="GANTRA" width="624" height="141" loading="lazy">
       </a>
       <ul class="footer-contact">
